@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYMB Technologies Presentation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F8F9F2;
+      --dark-green: #1B4332;
+      --mid-green: #2D6A4F;
+      --light-green: #74C69D;
+      --gold: #F4A623;
+      --text-dark: #1a1a1a;
+      --text-muted: #555;
+      --footer-h: clamp(calc(32px * var(--s)), 5vh, calc(52px * var(--s)));
+      --header-h: clamp(calc(40px * var(--s)), 6.5vh, calc(64px * var(--s)));
+      --s: 1;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #e8e8e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    /* Slide container */
+    .slide-wrapper {
+      width: 100%;
+      aspect-ratio: 16/9;
+      position: relative;
+      background: var(--bg);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .slide-header {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      padding: 0 calc(36px * var(--s));
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: calc(10px * var(--s));
+      margin-top: calc(15px * var(--s));
+    }
+
+    .logo-wrap img {
+      height: clamp(calc(22px * var(--s)), 3.6vh, calc(36px * var(--s)));
+      width: auto;
+    }
+
+    .logo-name {
+      font-size: calc(15px * var(--s));
+      font-weight: 600;
+      color: var(--dark-green);
+      letter-spacing: 0.02em;
+    }
+
+    /* SLIDE BODY */
+    .slide-body {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* Thin custom scrollbar */
+    .slide-body::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .slide-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .slide-body::-webkit-scrollbar-thumb {
+      background: rgba(27, 67, 50, 0.25);
+      border-radius: calc(10px * var(--s));
+    }
+
+    .slide-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(27, 67, 50, 0.5);
+    }
+
+    /* FOOTER */
+    .slide-footer {
+      height: var(--footer-h);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(36px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide-footer span {
+      font-size: calc(11px * var(--s));
+      color: #555;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-footer .footer-right {
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* ============ SLIDE 1 ============ */
+    #slide-1 .slide-body {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .slide1-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 56px;
+    }
+
+    .slide1-title {
+      font-size: clamp(calc(28px * var(--s)), 4.2vw, calc(50px * var(--s)));
+      font-weight: 700;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: 0;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .slide1-tagline {
+      font-size: clamp(calc(12px * var(--s)), 1.4vw, calc(16px * var(--s)));
+      font-weight: 400;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .slide1-accent-bar {
+      width: calc(48px * var(--s));
+      height: calc(4px * var(--s));
+      background: linear-gradient(90deg, var(--dark-green), var(--gold));
+      border-radius: 2px;
+      margin: calc(16px * var(--s)) 0;
+    }
+
+
+
+
+    /* ============ SLIDE 2 ============ */
+    .slide2-body {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .slide2-left {
+      width: 36%;
+      background: #1B4332;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(40px * var(--s)) calc(36px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide2-label {
+      font-size: calc(10px * var(--s));
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: calc(16px * var(--s));
+    }
+
+    .slide2-title {
+      font-size: clamp(calc(26px * var(--s)), 3.2vw, calc(40px * var(--s)));
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .slide2-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+      margin-top: calc(24px * var(--s));
+    }
+
+    .slide2-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: calc(40px * var(--s)) calc(52px * var(--s));
+      position: relative;
+      text-align: center;
+    }
+
+    .slide2-quote-wrap {
+      position: relative;
+      max-width: calc(480px * var(--s));
+    }
+
+    .slide2-quote-mark {
+      font-size: calc(72px * var(--s));
+      line-height: 0.7;
+      color: #d0d4c0;
+      font-family: Georgia, serif;
+      user-select: none;
+      display: block;
+      text-align: left;
+    }
+
+    .slide2-quote-mark.close {
+      text-align: right;
+      display: block;
+    }
+
+    .slide2-content {
+      font-size: clamp(calc(14px * var(--s)), 1.7vw, calc(18px * var(--s)));
+      font-weight: 400;
+      color: #000;
+      line-height: 1.75;
+      padding: 4px 0;
+    }
+
+    .slide2-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(10px * var(--s));
+      margin-top: calc(28px * var(--s));
+    }
+
+    .slide2-pill {
+      padding: calc(6px * var(--s)) calc(16px * var(--s));
+      border: 1.5px solid #1B4332;
+      border-radius: calc(20px * var(--s));
+      font-size: calc(11px * var(--s));
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #1B4332;
+      text-transform: uppercase;
+    }
+
+
+    /* ============ SLIDE 3 ============ */
+    .slide3-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: calc(10px * var(--s)) calc(36px * var(--s)) calc(8px * var(--s));
+      gap: calc(8px * var(--s));
+    }
+
+    .slide3-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: calc(16px * var(--s));
+    }
+
+    .slide3-title {
+      font-size: clamp(calc(18px * var(--s)), 2.4vw, calc(26px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .slide3-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+    }
+
+    .slide3-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: calc(10px * var(--s));
+      flex: 1;
+    }
+
+    .slide3-card {
+      background: #fff;
+      border: 1.5px solid #e8ead8;
+      border-radius: calc(10px * var(--s));
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: calc(6px * var(--s));
+    }
+
+    .slide3-card-top {
+      display: flex;
+      align-items: center;
+      gap: calc(10px * var(--s));
+    }
+
+    .slide3-icon {
+      font-size: calc(18px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide3-stat {
+      font-size: clamp(calc(20px * var(--s)), 2.6vw, calc(28px * var(--s)));
+      font-weight: 700;
+      color: #1B4332;
+      line-height: 1;
+    }
+
+    .slide3-card-label {
+      font-size: calc(11px * var(--s));
+      font-weight: 700;
+      color: #222;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slide3-card-desc {
+      font-size: calc(10.5px * var(--s));
+      color: #666;
+      line-height: 1.5;
+    }
+
+
+    /* ============ SLIDE 4 ============ */
+    .slide4-body {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .slide4-left {
+      width: 34%;
+      background: #1B4332;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(36px * var(--s)) calc(32px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide4-title {
+      font-size: clamp(calc(26px * var(--s)), 3.4vw, calc(42px * var(--s)));
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .slide4-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+      margin: calc(18px * var(--s)) 0;
+    }
+
+    .slide4-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(24px * var(--s)) calc(48px * var(--s));
+      gap: calc(4px * var(--s));
+    }
+
+    .slide4-item {
+      display: flex;
+      align-items: center;
+      gap: calc(18px * var(--s));
+      padding: 10px 0;
+    }
+
+    .slide4-num {
+      font-size: calc(11px * var(--s));
+      font-weight: 700;
+      color: #F4A623;
+      letter-spacing: 0.08em;
+      min-width: calc(24px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide4-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: calc(14px * var(--s));
+    }
+
+    .slide4-name {
+      font-size: clamp(calc(14px * var(--s)), 1.8vw, calc(20px * var(--s)));
+      font-weight: 600;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    .slide4-line {
+      flex: 1;
+      height: 1px;
+      background: #e0e2d6;
+    }
+
+
+    /* ============ SLIDE 5 ============ */
+    .slide5-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: calc(8px * var(--s)) calc(36px * var(--s)) calc(8px * var(--s));
+      gap: calc(8px * var(--s));
+    }
+
+    .slide5-header {
+      flex-shrink: 0;
+    }
+
+    .slide5-title-row {
+      display: flex;
+      align-items: center;
+      gap: calc(14px * var(--s));
+    }
+
+    .slide5-title {
+      font-size: clamp(calc(18px * var(--s)), 2.4vw, calc(26px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .slide5-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .slide5-grid {
+      display: grid;
+      overflow: auto;
+      min-height: 0;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: calc(7px * var(--s));
+      flex: 1;
+    }
+
+    .slide5-card {
+      background: #fff;
+      border: 1.5px solid #e8ead8;
+      border-top: 3px solid #1B4332;
+      border-radius: 8px;
+      padding: calc(9px * var(--s)) calc(12px * var(--s));
+      display: flex;
+      flex-direction: column;
+      gap: calc(4px * var(--s));
+    }
+
+    .slide5-icon {
+      font-size: calc(18px * var(--s));
+      line-height: 1;
+    }
+
+    .slide5-text {
+      display: flex;
+      flex-direction: column;
+      gap: calc(3px * var(--s));
+    }
+
+    .slide5-card-title {
+      font-size: calc(11px * var(--s));
+      font-weight: 700;
+      color: #1B4332;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slide5-card-desc {
+      font-size: calc(10px * var(--s));
+      color: #444;
+      line-height: 1.4;
+    }
+
+
+    /* ============ SLIDE 6/7/8: Two-panel layout ============ */
+    .slide6-body {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      flex: 1;
+    }
+
+    .slide6-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide6-panel+.slide6-panel {
+      border-left: 2px solid #f0f1e8;
+    }
+
+    .slide6-panel-header {
+      display: flex;
+      align-items: center;
+      gap: calc(10px * var(--s));
+      padding: calc(14px * var(--s)) calc(28px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide6-icon {
+      font-size: calc(18px * var(--s));
+    }
+
+    .slide6-panel-title {
+      font-size: clamp(calc(14px * var(--s)), 1.8vw, calc(20px * var(--s)));
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .slide6-panel-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(16px * var(--s)) calc(28px * var(--s));
+      gap: calc(10px * var(--s));
+    }
+
+    .slide6-item {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(10px * var(--s));
+      font-size: clamp(calc(11px * var(--s)), 1.3vw, calc(14px * var(--s)));
+      color: #222;
+      line-height: 1.45;
+    }
+
+    .slide6-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* ============ SLIDE 9: Business Impact ============ */
+    .slide9-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: calc(10px * var(--s)) calc(36px * var(--s)) calc(10px * var(--s));
+      gap: calc(10px * var(--s));
+    }
+
+    .slide9-header {
+      display: flex;
+      align-items: center;
+      gap: calc(14px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide9-title {
+      font-size: clamp(calc(18px * var(--s)), 2.4vw, calc(26px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.02em;
+    }
+
+    .slide9-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+    }
+
+    .slide9-grid {
+      display: grid;
+      overflow: auto;
+      min-height: 0;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: calc(10px * var(--s));
+      flex: 1;
+    }
+
+    .slide9-card {
+      background: #fff;
+      border: 1.5px solid #e8ead8;
+      border-radius: calc(10px * var(--s));
+      border-top: 3px solid #1B4332;
+      padding: calc(11px * var(--s)) calc(14px * var(--s));
+      display: flex;
+      flex-direction: column;
+      gap: calc(6px * var(--s));
+    }
+
+    .slide9-card-top {
+      display: flex;
+      align-items: baseline;
+      gap: calc(8px * var(--s));
+    }
+
+    .slide9-product {
+      font-size: clamp(calc(14px * var(--s)), 1.8vw, calc(18px * var(--s)));
+      font-weight: 700;
+      color: #1B4332;
+    }
+
+    .slide9-product-sub {
+      font-size: calc(10px * var(--s));
+      color: #888;
+      font-weight: 500;
+    }
+
+    .slide9-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: calc(5px * var(--s));
+    }
+
+    .slide9-bullet {
+      font-size: clamp(calc(10px * var(--s)), 1.2vw, calc(12.5px * var(--s)));
+      color: #333;
+      line-height: 1.5;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .slide9-bullet::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #F4A623;
+      font-weight: 700;
+    }
+
+
+    /* ============ SLIDE 10: Future Goals ============ */
+    .slide10-body {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .slide10-left {
+      width: 30%;
+      background: #1B4332;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(36px * var(--s)) calc(28px * var(--s));
+      flex-shrink: 0;
+    }
+
+    .slide10-title {
+      font-size: clamp(calc(24px * var(--s)), 3.2vw, calc(38px * var(--s)));
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .slide10-bar {
+      width: calc(36px * var(--s));
+      height: calc(3px * var(--s));
+      background: #F4A623;
+      border-radius: 2px;
+      margin: calc(14px * var(--s)) 0;
+    }
+
+    .slide10-sub {
+      font-size: calc(11px * var(--s));
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+    }
+
+    .slide10-right {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .slide10-goal {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(12px * var(--s));
+      padding: calc(16px * var(--s)) calc(22px * var(--s));
+      border-bottom: 1px solid #f0f1e8;
+      border-right: 1px solid #f0f1e8;
+    }
+
+    .slide10-goal:nth-child(even) {
+      border-right: none;
+    }
+
+    .slide10-goal:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .slide10-goal-icon {
+      font-size: calc(20px * var(--s));
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .slide10-goal-title {
+      font-size: clamp(calc(12px * var(--s)), 1.4vw, calc(15px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      margin-bottom: calc(3px * var(--s));
+    }
+
+    .slide10-goal-desc {
+      font-size: clamp(calc(10px * var(--s)), 1.1vw, calc(12px * var(--s)));
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ============ SLIDE 13: Closing ============ */
+    .slide13-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8F9F2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide13-body::before {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(27, 67, 50, 0.06);
+    }
+
+    .slide13-body::after {
+      content: '';
+      position: absolute;
+      left: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(244, 166, 35, 0.07);
+    }
+
+    .slide13-content {
+      text-align: center;
+      z-index: 1;
+      padding: 20px;
+    }
+
+    .slide13-eyebrow {
+      font-size: calc(10px * var(--s));
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #F4A623;
+      margin-bottom: calc(14px * var(--s));
+    }
+
+    .slide13-headline {
+      font-size: clamp(calc(26px * var(--s)), 4vw, calc(44px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .slide13-headline span {
+      color: #1B4332;
+    }
+
+    .slide13-bar {
+      width: 48px;
+      height: 3px;
+      background: #F4A623;
+      border-radius: 2px;
+      margin: calc(18px * var(--s)) auto;
+    }
+
+    .slide13-sub {
+      font-size: clamp(calc(11px * var(--s)), 1.4vw, calc(14px * var(--s)));
+      color: #555;
+      line-height: 1.7;
+      max-width: calc(420px * var(--s));
+      margin: 0 auto;
+    }
+
+    .slide13-team {
+      margin-top: calc(28px * var(--s));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(6px * var(--s));
+    }
+
+    .slide13-divider {
+      width: calc(40px * var(--s));
+      height: calc(1px * var(--s));
+      background: #ccc;
+      margin-bottom: 4px;
+    }
+
+    .slide13-thankyou {
+      font-size: clamp(calc(20px * var(--s)), 2.8vw, calc(32px * var(--s)));
+      font-weight: 700;
+      color: #1B4332;
+    }
+
+    .slide13-presented {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+
+
+
+    /* ============ MERGED SLIDES: msl layout ============ */
+    .msl-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .msl-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(14px * var(--s)) calc(44px * var(--s));
+    }
+
+    .msl-head {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10px * var(--s));
+      padding: calc(8px * var(--s)) calc(18px * var(--s));
+      border-radius: 0 24px 24px 0;
+      margin-bottom: calc(14px * var(--s));
+      align-self: flex-start;
+    }
+
+    .msl-ico {
+      font-size: calc(16px * var(--s));
+    }
+
+    .msl-htitle {
+      font-size: clamp(calc(13px * var(--s)), 1.7vw, calc(17px * var(--s)));
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.01em;
+    }
+
+    .msl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8px * var(--s));
+      padding-left: 4px;
+    }
+
+    .msl-tag {
+      border: 1.5px solid;
+      border-radius: calc(20px * var(--s));
+      padding: calc(5px * var(--s)) calc(14px * var(--s));
+      font-size: clamp(calc(10px * var(--s)), 1.1vw, calc(12.5px * var(--s)));
+      font-weight: 500;
+      background: #fff;
+    }
+
+    .msl-metric-tag {
+      background: #fff;
+      border: 1.5px solid #e0e2d6;
+      border-radius: calc(10px * var(--s));
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: calc(120px * var(--s));
+    }
+
+    .msl-mval {
+      font-size: clamp(calc(16px * var(--s)), 2.2vw, calc(22px * var(--s)));
+      font-weight: 700;
+      color: #1B4332;
+      line-height: 1;
+    }
+
+    .msl-mlabel {
+      font-size: calc(10px * var(--s));
+      color: #666;
+      margin-top: 3px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* ============ SLIDE NAVIGATION ============ */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: calc(12px * var(--s));
+      margin-top: 10px;
+    }
+
+    .nav-btn {
+      background: var(--dark-green);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: calc(8px * var(--s)) calc(22px * var(--s));
+      font-family: 'DM Sans', sans-serif;
+      font-size: calc(13px * var(--s));
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-btn:hover {
+      background: var(--mid-green);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .slide-counter {
+      font-family: 'DM Sans', sans-serif;
+      font-size: calc(13px * var(--s));
+      color: #666;
+      min-width: calc(60px * var(--s));
+      text-align: center;
+    }
+
+    .slides-container {
+      width: 100%;
+      max-width: min(calc((100vh - 80px) * 16 / 9), calc(100vw - 24px));
+    }
+
+    /* Hide all slides */
+    .slide-wrapper {
+      display: none;
+    }
+
+    .slide-wrapper.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============ PLACEHOLDER SLIDES 2–8 ============ */
+    .placeholder-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: calc(12px * var(--s));
+      color: #bbb;
+    }
+
+    .placeholder-body .slide-num {
+      font-size: 72px;
+      font-weight: 700;
+      color: #e0e2d6;
+      line-height: 1;
+    }
+
+    .placeholder-body p {
+      font-size: 15px;
+      color: #aaa;
+    }
+
+    /* thin green top accent removed */
+
+    /* ===== SLIDE TRANSITION ===== */
+    .slide-wrapper {
+      opacity: 0;
+      transform: scale(0.98);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .slide-wrapper.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-wrapper:not(.active) {
+      pointer-events: none;
+    }
+
+    /* ===== CONTENT ANIMATION ===== */
+    .animate {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .animate.show {
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    /* spacing fixes only */
+    .slide3-grid,
+    .slide5-grid,
+    .slide9-grid {
+      gap: calc(8px * var(--s)) !important;
+    }
+
+    .slide3-card,
+    .slide5-card,
+    .slide9-card {
+      padding: calc(10px * var(--s)) calc(12px * var(--s)) !important;
+    }
+
+    .slide10-goal {
+      padding: calc(12px * var(--s)) calc(14px * var(--s)) !important;
+    }
+
+    .msl-tag {
+      padding: calc(4px * var(--s)) calc(10px * var(--s)) !important;
+    }
+
+
+
+
+    /* ===== SLIDE 3 MATCH SLIDE 5 SPACING ===== */
+    .slide3-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: calc(8px * var(--s));
+      margin-top: 10px;
+    }
+
+    .slide3-card {
+      padding: calc(12px * var(--s)) calc(14px * var(--s)) !important;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: calc(6px * var(--s));
+    }
+
+    .slide3-card h3 {
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .slide3-card p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+
+    .slide3-card {
+      padding: calc(10px * var(--s)) calc(12px * var(--s)) !important;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: calc(4px * var(--s));
+    }
+
+    .slide3-card h3 {
+      margin-bottom: 2px;
+      font-size: calc(13px * var(--s));
+    }
+
+    .slide3-card p {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+
+    .slide3-card {
+      padding: calc(12px * var(--s)) calc(14px * var(--s)) !important;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      text-align: left;
+    }
+
+    .slide3-card h3 {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .slide3-card p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .slide3-card i {
+      margin-right: 6px;
+      color: #1B4332;
+    }
+
+
+
+    /* ===== SLIDE 3 BALANCED CONTENT SPACING ===== */
+    .slide3-card {
+      padding: calc(12px * var(--s)) calc(14px * var(--s)) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .slide3-card h3 {
+      margin-bottom: 6px !important;
+    }
+
+    .slide3-card p {
+      margin-top: 0 !important;
+      line-height: 1.4;
+    }
+
+    .slide3-card {
+      padding: calc(12px * var(--s)) calc(14px * var(--s)) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .slide3-card h3 {
+      margin-bottom: 2px !important;
+    }
+
+    .slide3-card p {
+      margin-top: 0 !important;
+      line-height: 1.3;
+    }
+
+
+    /* ===== TEAM SLIDE ===== */
+    .team-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 6px 2px;
+      gap: calc(4px * var(--s));
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .team-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--dark-green);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .team-grid {
+      display: grid;
+      /* columns + rows set by JS to exact pixel sizes */
+      gap: calc(3px * var(--s));
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .team-img {
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 3px;
+      opacity: 0;
+      transform: scale(0.92);
+      display: block;
+    }
+
+    .team-img.show {
+      animation: teamFade .35s forwards;
+    }
+
+    .team-collage-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .team-collage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 4px;
+    }
+
+    @keyframes teamFade {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="slides-container">
+
+    <!-- ===== SLIDE 1 ===== -->
+    <div class="slide-wrapper active" id="slide-1">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="slide1-left">
+          <h1 class="slide1-title">SYMB Technologies</h1>
+          <div class="slide1-accent-bar"></div>
+          <p class="slide1-tagline">Transforming Ideas into Scalable Digital Reality.</p>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <!-- ===== SLIDES 2–8 PLACEHOLDERS ===== -->
+    <div class="slide-wrapper" id="slide-2">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide2-body">
+        <div class="slide2-left">
+          <h2 class="slide2-title">Engineering<br>Vision</h2>
+          <div class="slide2-bar"></div>
+        </div>
+        <div class="slide2-right">
+          <div class="slide2-quote-wrap">
+            <span class="slide2-quote-mark">&ldquo;</span>
+            <p class="slide2-content">To build a culture of ownership and automation-driven engineering, focused on
+              delivering scalable, high-quality systems while continuously evolving through learning and innovation.</p>
+            <span class="slide2-quote-mark close">&rdquo;</span>
+          </div>
+
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-3">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide3-body">
+        <div class="slide3-header">
+          <h2 class="slide3-title">Year in Review</h2>
+          <div class="slide3-bar"></div>
+        </div>
+        <div class="slide3-grid">
+          <div class="slide3-card animate" style="border-left: 4px solid #1B4332;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">📁</span>
+              <span class="slide3-stat">100+</span>
+            </div>
+            <div class="slide3-card-label">Projects Managed &amp; Supported</div>
+            <div class="slide3-card-desc">End-to-end ownership across diverse domains and client verticals.</div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #2D6A4F;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">👥</span>
+              <span class="slide3-stat">50+</span>
+            </div>
+            <div class="slide3-card-label">Team Strength</div>
+            <div class="slide3-card-desc">Developers, QA, BAs &amp; PMs collaborating to deliver high-quality outcomes.
+            </div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #F4A623;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">🔍</span>
+              <span class="slide3-stat">~100%</span>
+            </div>
+            <div class="slide3-card-label">PR Review Coverage</div>
+            <div class="slide3-card-desc">Near-complete review coverage ensuring code quality and shared knowledge.
+            </div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #74C69D;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">⚡</span>
+              <span class="slide3-stat">60% ↓</span>
+            </div>
+            <div class="slide3-card-label">PR Turnaround Time</div>
+            <div class="slide3-card-desc">Faster code reviews improving developer efficiency and delivery speed.</div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #1B4332;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">🚀</span>
+              <span class="slide3-stat">5×</span>
+            </div>
+            <div class="slide3-card-label">Release Velocity (CI/CD)</div>
+            <div class="slide3-card-desc">Increased deployment frequency through fully automated pipelines with minimal
+              manual intervention.</div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #2D6A4F;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">🟢</span>
+              <span class="slide3-stat">99.5%+</span>
+            </div>
+            <div class="slide3-card-label">System Uptime</div>
+            <div class="slide3-card-desc">High availability maintained across systems with strong monitoring and quick
+              recovery.</div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #F4A623;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">🐞</span>
+              <span class="slide3-stat">90% ↓</span>
+            </div>
+            <div class="slide3-card-label">Defect Leakage</div>
+            <div class="slide3-card-desc">Reduced production defects through early QA involvement and improved testing
+              practices.</div>
+          </div>
+          <div class="slide3-card animate" style="border-left: 4px solid #74C69D;">
+            <div class="slide3-card-top">
+              <span class="slide3-icon">💡</span>
+              <span class="slide3-stat">Hackathon</span>
+            </div>
+            <div class="slide3-card-label">Cross-Team Collaboration</div>
+            <div class="slide3-card-desc">Excellent ideas emerged, showcasing creativity and strong cross-functional
+              teamwork.</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-4">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide4-body">
+        <div class="slide4-left">
+          <h2 class="slide4-title">Key<br>Achievements</h2>
+          <div class="slide4-bar"></div>
+        </div>
+        <div class="slide4-right">
+          <div class="slide4-item">
+            <div class="slide4-num">01</div>
+            <div class="slide4-content">
+              <div class="slide4-name">Upskilling</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+          <div class="slide4-item">
+            <div class="slide4-num">02</div>
+            <div class="slide4-content">
+              <div class="slide4-name">DevOps &amp; Automation</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+          <div class="slide4-item">
+            <div class="slide4-num">03</div>
+            <div class="slide4-content">
+              <div class="slide4-name">Code Quality</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+          <div class="slide4-item">
+            <div class="slide4-num">04</div>
+            <div class="slide4-content">
+              <div class="slide4-name">Delivery Stability</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+          <div class="slide4-item">
+            <div class="slide4-num">05</div>
+            <div class="slide4-content">
+              <div class="slide4-name">Collaboration</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+          <div class="slide4-item">
+            <div class="slide4-num">06</div>
+            <div class="slide4-content">
+              <div class="slide4-name">Business Impact</div>
+              <div class="slide4-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-5">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide5-body">
+        <div class="slide5-header">
+          <div class="slide5-title-row">
+            <h2 class="slide5-title">Upskilling &amp; Capability</h2>
+            <div class="slide5-bar"></div>
+          </div>
+        </div>
+        <div class="slide5-grid">
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🎓</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Team Training</div>
+              <div class="slide5-card-desc">90% of the team trained in DevOps, CI/CD, and Full Stack development.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">⚙️</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Modern Tech Stack</div>
+              <div class="slide5-card-desc">NestJS, Vue.js, Three.js, Tailwind, GraphQL, Playwright, Open edX &amp;
+                Canvas.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🤖</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Agentic AI Tools</div>
+              <div class="slide5-card-desc">Claude, Cursor &amp; Codex adopted to significantly enhance developer
+                productivity.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🧠</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">AI / LLM Expertise</div>
+              <div class="slide5-card-desc">Hands-on experience with GPT-4o Transcribe, GPT-4o Mini Transcribe &amp;
+                Whisper.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🧩</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Chrome Extensions</div>
+              <div class="slide5-card-desc">Built practical expertise in Chrome Extension development.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">☁️</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Cloud &amp; Serverless</div>
+              <div class="slide5-card-desc">Strengthened capabilities across AWS Cloud, Serverless architecture &amp;
+                GCP.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">♿</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Accessibility (WCAG)</div>
+              <div class="slide5-card-desc">Ensured compliance with WCAG accessibility standards across products.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🔁</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Workflow Automation</div>
+              <div class="slide5-card-desc">Automated workflows using n8n to improve efficiency and reduce manual
+                effort.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">📚</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">LMS Platform</div>
+              <div class="slide5-card-desc">Built &amp; deployed LMS using Open edX &amp; Canvas — courses, assignments
+                &amp; platforms for students and trainers.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">🏅</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Certifications</div>
+              <div class="slide5-card-desc">Scrum Master, AWS Cloud Practitioner, AWS AI Practitioner &amp; CloudOps
+                Engineer – Associate.</div>
+            </div>
+          </div>
+          <div class="slide5-card animate">
+            <div class="slide5-icon">💬</div>
+            <div class="slide5-text">
+              <div class="slide5-card-title">Chatbot &amp; RAG</div>
+              <div class="slide5-card-desc">Built intelligent chatbots using RAG (Retrieval-Augmented Generation) for
+                context-aware responses.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-6">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body msl-body">
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#1B433212;border-left:4px solid #1B4332;">
+            <span class="msl-ico">⚙️</span>
+            <span class="msl-htitle">DevOps &amp; Automation</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">CI/CD across all projects</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Reduced single-DevOps dependency</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Faster deployments</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Improved release confidence</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">QA Automation</div>
+          </div>
+        </div>
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#2D6A4F12;border-left:4px solid #2D6A4F;">
+            <span class="msl-ico">🔍</span>
+            <span class="msl-htitle">Code Quality</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">100% PR reviews</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Reduced PR comments</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Improved commit quality</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Standard review practices</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Standardized reusable components</div>
+          </div>
+        </div>
+        <div class="msl-block">
+          <div class="msl-head" style="background:#74C69D20;border-left:4px solid #74C69D;">
+            <span class="msl-ico">🤝</span>
+            <span class="msl-htitle">Collaboration &amp; Ownership</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Cross-team collaboration increased</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Engineers contributing beyond scope</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Trusted by clients</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Early QA involvement in dev cycles</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Faster issue resolution</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Significant reduction in defects &amp;
+              rework</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-7">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body msl-body">
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#1B433212;border-left:4px solid #1B4332;">
+            <span class="msl-ico">🚀</span>
+            <span class="msl-htitle">Delivery Excellence</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">High production stability</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Zero stakeholder complaints</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Client appreciations</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Handled critical projects</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Quick turnaround for UX &amp; customer
+              feedback</div>
+          </div>
+        </div>
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#2D6A4F12;border-left:4px solid #2D6A4F;">
+            <span class="msl-ico">📋</span>
+            <span class="msl-htitle">Agile Maturity</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Strong JIRA discipline</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Better estimations</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Transparent sprint tracking</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Scrum ceremony participation</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Increased stakeholder transparency</div>
+          </div>
+        </div>
+        <div class="msl-block">
+          <div class="msl-head" style="background:#74C69D20;border-left:4px solid #74C69D;">
+            <span class="msl-ico">📄</span>
+            <span class="msl-htitle">Documentation</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Improved documentation practices</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Needs scaling across all projects</div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Faster onboarding &amp; knowledge sharing
+            </div>
+            <div class="msl-tag" style="border-color:#74C69D40;color:#2D6A4F;">Moving towards standardized docs</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+    <div class="slide-wrapper" id="slide-8">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide9-body">
+        <div class="slide9-header">
+          <h2 class="slide9-title">Business Impact</h2>
+          <div class="slide9-bar"></div>
+        </div>
+        <div class="slide9-grid">
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">Solextron</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet">Adopted by <strong>40+ companies</strong> with <strong>3,000+ active
+                  users</strong></div>
+              <div class="slide9-bullet">Monitoring <strong>200+ plants</strong> across operations</div>
+              <div class="slide9-bullet">Driving <strong>100+ weekly</strong> lead conversions</div>
+            </div>
+          </div>
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">ACEplus</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet">Scaled from Android to <strong>multi-platform</strong> (iOS, Windows, Mac)
+              </div>
+              <div class="slide9-bullet"><strong>23K+ users</strong> with <strong>3.5K+ active subscriptions</strong>
+              </div>
+            </div>
+          </div>
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">AIPD</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet">Interactive <strong>3D animated AI avatar</strong> for language learning</div>
+              <div class="slide9-bullet">Actively used by students for learning <strong>Spanish</strong></div>
+            </div>
+          </div>
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">RDS</span>
+              <span class="slide9-product-sub">Rocket Design System</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet">Implemented across <strong>ASU projects</strong></div>
+              <div class="slide9-bullet">Accelerates development through reusable components &amp; standardized
+                architecture</div>
+            </div>
+          </div>
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">Cintana</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet"><strong>16 universities</strong> onboarded with <strong>1,500+ users</strong>
+                in the repository</div>
+              <div class="slide9-bullet"><strong>760+ professors</strong> actively using the portal across partner
+                universities</div>
+            </div>
+          </div>
+          <div class="slide9-card">
+            <div class="slide9-card-top">
+              <span class="slide9-product">Web Services</span>
+            </div>
+            <div class="slide9-bullets">
+              <div class="slide9-bullet">Achieved full <strong>WCAG 2.1 accessibility compliance</strong> across all ASU
+                websites</div>
+              <div class="slide9-bullet">Met the <strong>US government deadline</strong> mandating accessibility
+                standards for all public-facing web properties</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+
+    <div class="slide-wrapper" id="slide-9">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide10-body">
+        <div class="slide10-left">
+          <h2 class="slide10-title">Future<br>Goals</h2>
+          <div class="slide10-bar"></div>
+          <p class="slide10-sub">Where we're headed in the year ahead.</p>
+        </div>
+        <div class="slide10-right">
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">🤖</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Automation &amp; AI</div>
+              <div class="slide10-goal-desc">Embed AI tooling and automation deeper into every engineering workflow.
+              </div>
+            </div>
+          </div>
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">📚</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Advanced Upskilling</div>
+              <div class="slide10-goal-desc">Structured learning paths in cloud, AI, and architecture for every team
+                member.</div>
+            </div>
+          </div>
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">⚡</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Efficiency Improvement</div>
+              <div class="slide10-goal-desc">Streamline processes, reduce toil, and increase engineering throughput.
+              </div>
+            </div>
+          </div>
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">📄</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Better Documentation</div>
+              <div class="slide10-goal-desc">Scale standardized documentation practices across all projects.</div>
+            </div>
+          </div>
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">🏅</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Certifications</div>
+              <div class="slide10-goal-desc">Drive industry certifications in cloud, DevOps, and AI across the team.
+              </div>
+            </div>
+          </div>
+          <div class="slide10-goal">
+            <div class="slide10-goal-icon">💬</div>
+            <div class="slide10-goal-text">
+              <div class="slide10-goal-title">Communication</div>
+              <div class="slide10-goal-desc">Strengthen cross-team and stakeholder communication for better alignment.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+    <div class="slide-wrapper" id="slide-10">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body msl-body">
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#1B433212;border-left:4px solid #1B4332;">
+            <span class="msl-ico">🤖</span>
+            <span class="msl-htitle">AI in Engineering</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">AI-assisted PR reviews</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Code generation</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Test automation via AI models</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">AI-driven debugging assistance</div>
+            <div class="msl-tag" style="border-color:#1B433220;color:#1B4332;">Automated workflows for Ops &amp; HR
+            </div>
+          </div>
+        </div>
+        <div class="msl-block" style="border-bottom:1.5px solid #edeee6;">
+          <div class="msl-head" style="background:#2D6A4F12;border-left:4px solid #2D6A4F;">
+            <span class="msl-ico">🏗️</span>
+            <span class="msl-htitle">Architecture Growth</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Develop system design skills</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Introduce design review processes</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Encourage architecture discussions</div>
+            <div class="msl-tag" style="border-color:#2D6A4F20;color:#2D6A4F;">Build culture of architectural ownership
+            </div>
+          </div>
+        </div>
+        <div class="msl-block">
+          <div class="msl-head" style="background:#b85c0012;border-left:4px solid #b85c00;">
+            <span class="msl-ico">⚠️</span>
+            <span class="msl-htitle" style="color:#b85c00;">Risks &amp; Areas to Improve</span>
+          </div>
+          <div class="msl-tags">
+            <div class="msl-tag" style="border-color:#b85c0030;color:#b85c00;">Documentation gaps across projects</div>
+            <div class="msl-tag" style="border-color:#b85c0030;color:#b85c00;">Need stronger architecture ownership
+            </div>
+            <div class="msl-tag" style="border-color:#b85c0030;color:#b85c00;">AI adoption needs structured rollout
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+    <div class="slide-wrapper" id="slide-11">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body slide13-body">
+        <div class="slide13-content">
+          <div class="slide13-eyebrow">Engineering Vision</div>
+          <h2 class="slide13-headline">From Developers to<br><span>Solution Architects.</span></h2>
+          <div class="slide13-bar"></div>
+          <p class="slide13-sub">Evolving into a high-impact engineering organization — one that builds, leads, and
+            innovates at scale.</p>
+          <div class="slide13-team">
+            <div class="slide13-divider"></div>
+            <div class="slide13-thankyou">Thank You</div>
+            <div class="slide13-presented">Presented by the Engineering Team</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+
+    <div class="slide-wrapper" id="slide-12">
+      <header class="slide-header">
+        <div class="logo-wrap">
+          <img src="https://www.symbtechnologies.com/images/footerLogo.webp" alt="SYMB Logo">
+        </div>
+      </header>
+      <div class="slide-body team-body">
+        <h2 class="team-title">Our Team</h2>
+        <div class="team-collage-wrap">
+          <img src="team_photo.png" alt="Our Team" class="team-collage-img">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>www.symbtechnologies.com</span>
+        <span class="footer-right">SYMB Technologies</span>
+      </footer>
+    </div>
+
+  </div><!-- /slides-container -->
+
+  <!-- NAV -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Prev</button>
+    <span class="slide-counter" id="counter">1 / 12</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+  </div>
+
+  <script>
+    let current = 1;
+    const total = 12;
+
+
+    function changeSlide(dir) {
+      const currentSlide = document.getElementById('slide-' + current);
+      currentSlide.classList.remove('active');
+
+      current = Math.min(Math.max(current + dir, 1), total);
+
+      const nextSlide = document.getElementById('slide-' + current);
+      nextSlide.classList.add('active');
+
+      const elements = nextSlide.querySelectorAll('.animate');
+      elements.forEach(el => el.classList.remove('show'));
+
+      elements.forEach((el, index) => {
+        setTimeout(() => el.classList.add('show'), index * 120);
+      });
+
+      document.getElementById('counter').textContent = current + ' / ' + total;
+      document.getElementById('prevBtn').disabled = current === 1;
+      document.getElementById('nextBtn').disabled = current === total;
+
+
+    }
+
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+    });
+
+    window.onload = () => {
+      document.querySelectorAll('h1,h2,p,.slide3-card,.slide5-card,.msl-tag,.slide9-card,.slide10-goal')
+        .forEach(el => el.classList.add('animate'));
+
+      const firstSlide = document.querySelector('.slide-wrapper.active');
+      const elements = firstSlide.querySelectorAll('.animate');
+      elements.forEach((el, index) => {
+        setTimeout(() => el.classList.add('show'), index * 120);
+      });
+    };
+
+
+
+  </script>
+  <script>
+
+
+
+
+  </script>
+
+  <script>
+    (function () {
+      var container = document.querySelector('.slides-container');
+      function updateScale() {
+        var w = container.offsetWidth;
+        var s = w / 960;
+        container.style.setProperty('--s', s);
+      }
+      updateScale();
+      window.addEventListener('resize', updateScale);
+      if (window.ResizeObserver) {
+        new ResizeObserver(updateScale).observe(container);
+      }
+    })();
+  </script>
+</body>
+
+</html>
